@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aaqib Assadulla | Projects</title>
+<meta name="description" content="Web tools, dashboards and apps built by Aaqib Assadulla.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2f5f3; --ink:#10252b; --muted:#53686d; --line:#c9d4d0;
+  --teal:#0e7c7b; --row:#e6ede9; --signal:#d98e04;
+  box-sizing:border-box;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0e1a1e; --ink:#e6efec; --muted:#93a8ab; --line:#2a3d42; --teal:#4fc3c0; --row:#15262b; --signal:#f2b134;}
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:46rem;margin:0 auto;padding:4.5rem 1.5rem 4rem}
+h1{font:700 clamp(2.4rem,7vw,3.6rem)/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;margin:0 0 1rem}
+.lede{color:var(--muted);max-width:34rem;margin:0 0 3.5rem}
+.bars{display:inline-flex;align-items:flex-end;gap:3px;height:1.1rem;margin-bottom:1.25rem}
+.bars i{width:5px;background:var(--teal);border-radius:1px}
+.bars i:nth-child(1){height:30%}.bars i:nth-child(2){height:55%}.bars i:nth-child(3){height:80%}.bars i:nth-child(4){height:100%;background:var(--signal)}
+h2{font:500 1rem/1.4 "IBM Plex Sans",sans-serif;color:var(--muted);margin:0 0 .5rem}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{border-bottom:1px solid var(--line)}
+a.item{display:grid;grid-template-columns:1fr auto;gap:.25rem 1.5rem;align-items:center;padding:1.25rem .75rem;margin:0 -.75rem;color:inherit;text-decoration:none;border-radius:6px}
+a.item:hover{background:var(--row)}
+a.item:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.name{font:700 1.35rem/1.25 "Bricolage Grotesque",sans-serif}
+.desc{grid-column:1;color:var(--muted);margin:0;max-width:34rem}
+.host{grid-column:1;font-size:.875rem;color:var(--teal);overflow-wrap:anywhere}
+.go{grid-column:2;grid-row:1 / span 3;align-self:center;font-weight:500;color:var(--teal);border:1.5px solid var(--teal);padding:.45rem .95rem;border-radius:999px;white-space:nowrap}
+a.item:hover .go{background:var(--teal);color:var(--paper)}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+footer a{color:var(--teal)}
+@media (max-width:30rem){
+  .wrap{padding-top:3rem}
+  a.item{grid-template-columns:1fr}
+  .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:.5rem}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <h1>Aaqib Assadulla</h1>
+  <p class="lede">Telecom engineer with interest in building web tools, dashboards and apps. Everything below is live, so open anything to have a look</p>
+
+  <h2>Live projects</h2>
+  <ul id="list"></ul>
+
+  <footer>
+    More code on <a href="https://github.com/aaqibassadulla">GitHub</a>.
+  </footer>
+</main>
+
+<script>
+// Edit this list to add, remove or reword projects.
+const projects = [
+  {name:"4G Data", desc:"App for my collegues for handy access of 4G data in an interactive query enabled webpage.", url:"https://aaqibassadulla.github.io/4GData/"},
+  {name:"Srinagar 4G Saturation", desc:"Progress tracker of 4G saturation project in BA Srinagar.", url:"https://srinagar4gsaturation.ai.studio/"},
+  {name:"PDD Bill Reader", desc:"Extraction of multiple electricity bills' details into a single table. Also contains HSD Details Generator Tool for HSD Report Generation", url:"https://pddbillreader.w3spaces.com/"},
+  {name:"Quiz App", desc:"A simple quiz for studying for JTO Training.", url:"https://aaqibassadulla.github.io/quizApp/"},
+  {name:"Madrasah Pampore", desc:"Student progress tracking for Quranic and Islamic studies at the Darsgah of my local masjid.", url:"https://madrasahpampore.ai.studio"}
+];
+const list = document.getElementById("list");
+for (const p of projects) {
+  const li = document.createElement("li");
+  const a = document.createElement("a");
+  a.className = "item"; a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+  const n = document.createElement("span"); n.className = "name"; n.textContent = p.name;
+  const d = document.createElement("p"); d.className = "desc"; d.textContent = p.desc;
+  const h = document.createElement("span"); h.className = "host"; h.textContent = new URL(p.url).host;
+  const g = document.createElement("span"); g.className = "go"; g.textContent = "Open";
+  a.append(n, d, h, g); li.append(a); list.append(li);
+}
+</script>
+</body>
+</html>
