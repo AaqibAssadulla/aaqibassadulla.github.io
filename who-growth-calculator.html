@@ -597,9 +597,9 @@
         <button class="key-btn" onclick="keyPress(7)" aria-label="7">7</button>
         <button class="key-btn" onclick="keyPress(8)" aria-label="8">8</button>
         <button class="key-btn" onclick="keyPress(9)" aria-label="9">9</button>
-        <button class="key-btn key-clear" onclick="keyPress('C')" aria-label="Clear field">CLR</button>
+        <button class="key-btn" onclick="keyPress(10)" aria-label="10">10</button>
         <button class="key-btn" onclick="keyPress(0)" aria-label="0">0</button>
-        <button class="key-btn key-clear" onclick="keyPress('←')" aria-label="Backspace">&#8592;</button>
+        <button class="key-btn" onclick="keyPress(11)" aria-label="11">11</button>
       </div>
 
     </div>
@@ -863,20 +863,9 @@ function setActive(field) {
 
 function keyPress(k) {
   const field = state.activeField;
-  if (k === 'C') {
-    state[field] = 0;
-  } else if (k === '←') {
-    state[field] = Math.floor(state[field] / 10);
-  } else {
-    const cur = state[field];
-    const next = cur * 10 + k;
-    if (field === 'years' && next <= 19) state[field] = next;
-    else if (field === 'months' && next <= 11) state[field] = next;
-    else state[field] = k;
-    // Auto-advance
-    if (field === 'years' && state[field] >= 2) setActive('months');
-    else if (field === 'months') setActive('years');
-  }
+  // Fill the active field with the tapped value, then switch to the other field
+  state[field] = k;
+  setActive(field === 'years' ? 'months' : 'years');
   updateDisplay();
 }
 
